@@ -1,6 +1,6 @@
 # Facet Type: Date Range
 
-> 🚧 **Planned for v0.5 (beta).**
+> ✅ **Shipped (experimental).** UI + resolver path are live; Indexer date → epoch conversion is still a follow-up.
 
 A calendar-driven date range picker with optional presets.
 

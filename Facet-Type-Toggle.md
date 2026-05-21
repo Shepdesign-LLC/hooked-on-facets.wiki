@@ -1,6 +1,6 @@
 # Facet Type: Toggle
 
-> 🚧 **Planned for v1.0.**
+> ✅ **Shipped (experimental).**
 
 A single boolean filter. "On sale." "In stock." "Free shipping." On or off.
 

@@ -1,6 +1,6 @@
 # Facet Type: Dropdown
 
-> 🚧 **Planned for v0.1 (alpha).**
+> ✅ **Shipped (experimental).** Single-select; multi-select is a follow-up.
 
 Single- or multi-select in a compact widget. Perfect for long lists and tight UIs.
 

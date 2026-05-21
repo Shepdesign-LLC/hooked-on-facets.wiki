@@ -1,6 +1,6 @@
 # Facet Type: Radio
 
-> 🚧 **Planned for v0.1 (alpha).**
+> ✅ **Shipped (experimental).**
 
 Single-select from a small list. The "pick exactly one" facet.
 

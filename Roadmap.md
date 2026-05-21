@@ -11,7 +11,7 @@ Where HOF is going. Dates are aspirational, not promises. Status is updated as c
 - [x] React 18 admin SPA on `@wordpress/components`
 - [x] Vanilla JS public runtime + URL-synced facet store
 - [x] Renderer + REST endpoints under `/wp-json/hof/v1/`
-- [x] Facet types: **Checkbox**, **Range Slider**, **Search**, **Color Swatch**, **Swipe Deck**
+- [x] Facet types: **Checkbox**, **Radio**, **Dropdown**, **Toggle**, **Hierarchy**, **Range Slider**, **Date Range**, **Search**, **Color Swatch**, **Swipe Deck**
 - [x] View facets: **2D Slider**, **Ask** (conversational, BYOK Anthropic key)
 - [x] Security & quality scaffold (CodeQL, Dependabot, secret scanning, branch ruleset)
 - [x] CI: PHP + JS lint, markdown lint, build
@@ -19,10 +19,9 @@ Where HOF is going. Dates are aspirational, not promises. Status is updated as c
 
 ## next up
 
-Goal: round out the remaining facet types and land a public alpha.
+Goal: land a public alpha.
 
-- [ ] Facet types: **Radio**, **Dropdown**, **Toggle**, **Hierarchy**, **Date Range**
-- [ ] Indexer foundation (custom tables, term/meta indexing)
+- [ ] Indexer foundation: real term / meta indexing, date → epoch conversion for Date Range
 - [ ] First-class WooCommerce integration: categories, attributes, price (currently demo-grade)
 - [ ] Admin UI: full create/edit/delete cycle with reorderable list
 - [ ] Documentation pass: install, quick start, first facet

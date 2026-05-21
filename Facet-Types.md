@@ -16,11 +16,11 @@ The full catalog of facet types HOF will support at 1.0.
 | [Swipe Deck](Facet-Type-Swipe-Deck) | Touch-first vibe filtering | ✅ Shipped |
 | [2D Slider](Facet-Type-Two-D-Slider) | Two numeric ranges as one gesture | ✅ Shipped |
 | [Ask](Facet-Type-Ask) | Conversational, multi-turn natural-language → editable filter chips (BYOK) | ✅ Shipped |
-| [Radio](Facet-Type-Radio) | Single-select choice from a fixed list | 🚧 Alpha |
-| [Dropdown](Facet-Type-Dropdown) | Long lists, space-constrained UIs | 🚧 Alpha |
-| [Date Range](Facet-Type-Date-Range) | Events, posts by published date | 🚧 Beta |
-| [Hierarchy](Facet-Type-Hierarchy) | Nested taxonomies | 🚧 Beta |
-| [Toggle](Facet-Type-Toggle) | Boolean filters | 🚧 1.0 |
+| [Radio](Facet-Type-Radio) | Single-select choice from a fixed list | ✅ Shipped |
+| [Dropdown](Facet-Type-Dropdown) | Long lists, space-constrained UIs | ✅ Shipped |
+| [Toggle](Facet-Type-Toggle) | Boolean filters | ✅ Shipped |
+| [Hierarchy](Facet-Type-Hierarchy) | Nested taxonomies | ✅ Shipped |
+| [Date Range](Facet-Type-Date-Range) | Events, posts by published date | ✅ Shipped (Indexer date support pending) |
 
 ## pick the right type
 

@@ -1,6 +1,6 @@
 # Facet Type: Hierarchy
 
-> 🚧 **Planned for v0.5 (beta).**
+> ✅ **Shipped (experimental).**
 
 Tree-shaped facet for nested taxonomies. Categories with subcategories, locations with regions, etc.
 
