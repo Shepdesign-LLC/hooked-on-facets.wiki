@@ -12,7 +12,7 @@ Where HOF is going. Dates are aspirational, not promises. Status is updated as c
 - [x] Vanilla JS public runtime + URL-synced facet store
 - [x] Renderer + REST endpoints under `/wp-json/hof/v1/`
 - [x] Facet types: **Checkbox**, **Radio**, **Dropdown**, **Toggle**, **Hierarchy**, **Range Slider**, **Date Range**, **Search**, **Color Swatch**, **Swipe Deck**
-- [x] View facets: **2D Slider**, **Ask** (conversational, BYOK Anthropic key), **Visual DNA** (drop/URL/eyedrop → nearest color term)
+- [x] View facets: **2D Slider**, **Ask** (conversational, BYOK Anthropic key), **Visual DNA** (drop/URL/eyedrop → indexed ΔE ranking, with snap-to-term fallback)
 - [x] Security & quality scaffold (CodeQL, Dependabot, secret scanning, branch ruleset)
 - [x] CI: PHP + JS lint, markdown lint, build
 - [x] GitHub Wiki (these pages)
@@ -58,7 +58,7 @@ Goal: ship it.
 - [ ] Headless mode (REST-first, no WP rendering)
 - [ ] Saved searches (per-user)
 - [ ] Ask v2 — semantic embeddings over the index, not just structured tool calls
-- [ ] Visual DNA v2 — indexer extracts a dominant LAB per product image; resolver returns products ranked by ΔE distance, not snapped to a term
+- [ ] Visual DNA v3 — per-product *palette* matching (top-N colors per image), and a route to true visual similarity via image embeddings (shape, pattern, texture)
 
 ## what we're not building
 

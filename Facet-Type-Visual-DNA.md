@@ -90,13 +90,27 @@ Visual DNA writes through to the underlying color facet — it has no URL key of
 
 Identical wire format to a normal checkbox/radio/dropdown selection. Deep links survive a display swap; the chip in the active-filters bar reads the same.
 
-## limitations (what this isn't)
+## v2 — indexed ΔE ranking
 
-- **Color only.** Pattern, shape, texture aren't factors. A burnt-orange leather couch and a burnt-orange paper coaster match equally.
-- **Limited by your terms.** "Burnt orange" gets snapped to "orange" if that's the closest term you carry. The granularity ceiling is whatever your catalog has.
-- **No ranking, just filter.** Either you match the chosen term or you don't — there's no "fade out by visual distance" sort.
+When the indexer has run since plugin v0.1.x landed, every product with a featured image carries a stored dominant-color LAB triplet. Visual DNA upgrades automatically:
 
-All three of these become solvable in Visual DNA v2, when the indexer extracts a dominant LAB per product image and the resolver returns ranked products by ΔE.
+| Step | What happens |
+|---|---|
+| **1. Schema** | `wp_hof_index` gains `lab_l`, `lab_a`, `lab_b` columns (DB version 1.2.0, dbDelta auto-migration). |
+| **2. Extract** | At index time, `VisualDna\ColorExtractor` loads the product's featured image via `WP_Image_Editor`, downsamples to 96 px on the long side, runs the same quantize → dominant-bucket → average algorithm as the storefront JS, and writes one `_visual_dna_lab` row per product. |
+| **3. Query** | The storefront posts to `/wp-json/hof/v1/visual-dna {hex, limit}`. The endpoint converts the hex to LAB and returns the top-K products ranked by ΔE76, computed in SQL. |
+| **4. Apply** | The frontend pushes the ranked ID list through the store as `_visual_ids`. The resolver intersects with whatever other facet filters are active, preserving ΔE order so subsequent facet narrowing doesn't break the ranking. |
+| **5. Fallback** | If no LAB rows are indexed yet (no featured images, indexer hasn't run since the migration), the endpoint reports `indexed_count: 0` and the frontend gracefully falls back to v1 (snap to nearest term). |
+
+Result: a burnt-orange couch ranks higher than a sage-green couch when the input is salmon — even when both share the same "orange" color term — because the per-product LAB lives in the index.
+
+## remaining limitations
+
+Even with v2:
+
+- **Color only.** Pattern, shape, texture still aren't factors. The dominant color is one point in LAB space; a striped red-and-blue shirt and a solid violet shirt may land near each other.
+- **One color per product.** Products with multiple distinct colors collapse to their heaviest non-extreme bucket. Per-product *palette* matching is a future v3.
+- **Index time cost.** Each reindex'd product with an image pays ~30–80 ms for the extraction. On a 100k-product catalog the initial extraction is meaningful — plan for it on import, or batch via cron. Subsequent saves only re-extract the affected product.
 
 ## browser support
 
