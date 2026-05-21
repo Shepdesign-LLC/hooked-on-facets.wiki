@@ -25,6 +25,9 @@
 - [[Search|Facet-Type-Search]]
 - [[Hierarchy|Facet-Type-Hierarchy]]
 - [[Color Swatch|Facet-Type-Color-Swatch]]
+- [[Swipe Deck|Facet-Type-Swipe-Deck]]
+- [[2D Slider|Facet-Type-Two-D-Slider]]
+- [[Ask|Facet-Type-Ask]]
 - [[Toggle|Facet-Type-Toggle]]
 
 **🔧 develop**

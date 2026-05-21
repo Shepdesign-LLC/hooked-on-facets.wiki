@@ -2,21 +2,24 @@
 
 The full catalog of facet types HOF will support at 1.0.
 
-> [!WARNING]
-> **Pre-alpha.** All facet types listed here are *planned*. The first four ship in alpha; the rest land through beta and 1.0. Check [Roadmap](Roadmap) for live status.
+> [!NOTE]
+> **Pre-alpha.** Some facet types are shipped (experimental); others are still planned. The [Roadmap](Roadmap) has the live status.
 
 ## quick reference
 
-| Type | Best for | Ships in |
+| Type | Best for | Status |
 |---|---|---|
-| [Checkbox](Facet-Type-Checkbox) | Multi-select categories, tags, attributes | 🚧 Alpha |
+| [Checkbox](Facet-Type-Checkbox) | Multi-select categories, tags, attributes | ✅ Shipped |
+| [Range Slider](Facet-Type-Range-Slider) | Price, weight, numeric meta | ✅ Shipped |
+| [Search](Facet-Type-Search) | Free-text within the result set | ✅ Shipped |
+| [Color Swatch](Facet-Type-Color-Swatch) | Visual attribute selection | ✅ Shipped |
+| [Swipe Deck](Facet-Type-Swipe-Deck) | Touch-first vibe filtering | ✅ Shipped |
+| [2D Slider](Facet-Type-Two-D-Slider) | Two numeric ranges as one gesture | ✅ Shipped |
+| [Ask](Facet-Type-Ask) | Conversational, multi-turn natural-language → editable filter chips (BYOK) | ✅ Shipped |
 | [Radio](Facet-Type-Radio) | Single-select choice from a fixed list | 🚧 Alpha |
 | [Dropdown](Facet-Type-Dropdown) | Long lists, space-constrained UIs | 🚧 Alpha |
-| [Range Slider](Facet-Type-Range-Slider) | Price, weight, numeric meta | 🚧 Alpha |
 | [Date Range](Facet-Type-Date-Range) | Events, posts by published date | 🚧 Beta |
-| [Search](Facet-Type-Search) | Free-text within the result set | 🚧 Beta |
 | [Hierarchy](Facet-Type-Hierarchy) | Nested taxonomies | 🚧 Beta |
-| [Color Swatch](Facet-Type-Color-Swatch) | Visual attribute selection | 🚧 Beta |
 | [Toggle](Facet-Type-Toggle) | Boolean filters | 🚧 1.0 |
 
 ## pick the right type

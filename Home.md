@@ -4,10 +4,7 @@
 
 The modern facet-filter plugin for WordPress and WooCommerce.
 
-![Status](https://img.shields.io/badge/status-pre--alpha-orange) ![PHP](https://img.shields.io/badge/PHP-8.1%2B-blue) ![WordPress](https://img.shields.io/badge/WordPress-6.4%2B-21759b)
-
-> [!NOTE]
-> **These pages are the original planning spec.** Some details have diverged from the shipped code — most notably the frontend stack (the plugin uses React 18 for the admin SPA and a vanilla JS public runtime, not Preact + Signals) and the [Roadmap](Roadmap), which understates what's actually been built. Follow-up commits will true these up; the live code is the source of truth.
+![Status](https://img.shields.io/badge/status-pre--alpha-orange) ![PHP](https://img.shields.io/badge/PHP-8.2%2B-blue) ![WordPress](https://img.shields.io/badge/WordPress-6.4%2B-21759b)
 
 ---
 
@@ -15,11 +12,12 @@ The modern facet-filter plugin for WordPress and WooCommerce.
 
 hooked on facets (HOF) is a faceted-search plugin built for the WordPress of today, not the WordPress of 2014.
 
-- ⚡ **Preact + Signals** on the frontend. Surgical reactivity, ~4kb runtime, no jQuery.
+- ⚡ **Vanilla JS public runtime.** No framework on the storefront. Surgical updates, small payload, no jQuery.
+- ⚙️ **React 18 admin SPA.** Built on `@wordpress/components` so the admin feels native.
 - 🎨 **CSS variables out of the box.** Theme it without fighting `!important`.
 - 🛒 **WooCommerce-first.** Built around products, not bolted on.
 - 🪝 **PSR-4, Composer, real namespaces.** A codebase a human can read.
-- 🐳 **Dev environment included.** `docker-compose up`, you're filtering.
+- 🐳 **Dev environment included.** `docker compose up`, you're filtering.
 
 ## who's this for
 

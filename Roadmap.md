@@ -1,40 +1,43 @@
 # Roadmap
 
-Where HOF is going. Dates are aspirational, not promises.
+Where HOF is going. Dates are aspirational, not promises. Status is updated as commits land — the [Changelog](Changelog) has the granular history.
 
-## now (pre-alpha)
+## shipped (pre-alpha)
 
 - [x] Brand system locked
-- [x] Architecture decided
-- [ ] Plugin scaffold (PSR-4, Composer, Vite)
-- [ ] Docker dev environment
-- [ ] Basic admin shell (React + `@wordpress/components`)
-- [ ] Indexer foundation
-- [ ] First facet type: **Checkbox**
+- [x] Architecture decided + documented
+- [x] Plugin scaffold (PSR-4, Composer, Vite, PHP 8.2+)
+- [x] Docker dev environment (WP + Woo + MySQL 8, bound to localhost)
+- [x] React 18 admin SPA on `@wordpress/components`
+- [x] Vanilla JS public runtime + URL-synced facet store
+- [x] Renderer + REST endpoints under `/wp-json/hof/v1/`
+- [x] Facet types: **Checkbox**, **Range Slider**, **Search**, **Color Swatch**, **Swipe Deck**
+- [x] View facets: **2D Slider**, **Ask** (conversational, BYOK Anthropic key)
+- [x] Security & quality scaffold (CodeQL, Dependabot, secret scanning, branch ruleset)
+- [x] CI: PHP + JS lint, markdown lint, build
+- [x] GitHub Wiki (these pages)
 
-## alpha · v0.1
+## next up
 
-Goal: a usable filter on a Woo shop page.
+Goal: round out the remaining facet types and land a public alpha.
 
-- [ ] Checkbox + Radio + Dropdown facet types
-- [ ] Range slider (numeric)
-- [ ] Frontend Preact app
-- [ ] URL state sync
-- [ ] WooCommerce integration (categories, attributes, price)
-- [ ] Basic admin UI for creating facet sets
-- [ ] Documentation: install, quick start, first facet
+- [ ] Facet types: **Radio**, **Dropdown**, **Toggle**, **Hierarchy**, **Date Range**
+- [ ] Indexer foundation (custom tables, term/meta indexing)
+- [ ] First-class WooCommerce integration: categories, attributes, price (currently demo-grade)
+- [ ] Admin UI: full create/edit/delete cycle with reorderable list
+- [ ] Documentation pass: install, quick start, first facet
+- [ ] Tag `v0.1.0-alpha` and publish to GitHub Releases
 
 ## beta · v0.5
 
 Goal: feature parity with the basics of FacetWP.
 
-- [ ] All planned facet types ([catalog](Facet-Types))
+- [ ] All planned facet types ([catalog](Facet-Types)) finished
 - [ ] Listing builder (templates for results)
 - [ ] Display templates (per-facet markup overrides)
 - [ ] ACF integration
 - [ ] Custom post type support
 - [ ] Page builder integrations: Gutenberg, Bricks
-- [ ] REST API public + versioned
 - [ ] CLI: `wp hof index`, `wp hof export`
 
 ## 1.0
@@ -55,7 +58,7 @@ Goal: ship it.
 - [ ] Multilingual: WPML + Polylang adapters
 - [ ] Headless mode (REST-first, no WP rendering)
 - [ ] Saved searches (per-user)
-- [ ] AI-assisted facet suggestions (yes really)
+- [ ] Ask v2 — semantic embeddings over the index, not just structured tool calls
 
 ## what we're not building
 
