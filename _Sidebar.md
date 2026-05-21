@@ -28,6 +28,7 @@
 - [[Swipe Deck|Facet-Type-Swipe-Deck]]
 - [[2D Slider|Facet-Type-Two-D-Slider]]
 - [[Ask|Facet-Type-Ask]]
+- [[Visual DNA|Facet-Type-Visual-DNA]]
 - [[Toggle|Facet-Type-Toggle]]
 
 **🔧 develop**
