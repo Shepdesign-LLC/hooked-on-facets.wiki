@@ -4,18 +4,18 @@
 
 The modern facet-filter plugin for WordPress and WooCommerce.
 
-![Release](https://img.shields.io/badge/release-v0.1.0--alpha-violet) ![Status](https://img.shields.io/badge/status-pre--alpha-orange) ![PHP](https://img.shields.io/badge/PHP-8.2%2B-blue) ![WordPress](https://img.shields.io/badge/WordPress-6.4%2B-21759b)
+![Release](https://img.shields.io/badge/release-v0.2.0--alpha-violet) ![Status](https://img.shields.io/badge/status-pre--alpha-orange) ![PHP](https://img.shields.io/badge/PHP-8.2%2B-blue) ![WordPress](https://img.shields.io/badge/WordPress-6.4%2B-21759b)
 
 ---
 
 > [!NOTE]
-> ## 🎉 v0.1.0-alpha is live
+> ## 🎨 v0.2.0-alpha — Visual DNA lands
 >
-> The first public alpha just shipped. **Twelve facet displays**, a React 18 admin SPA, a vanilla JS public runtime, and a conversational **Ask** facet that turns plain English into editable filter chips.
+> Drop an image, paste a URL, or eyedrop any color on screen — the catalog filters to products that match. Two matching modes: indexed per-product LAB with **SQL ΔE76 ranking** when the indexer has data, **snap to nearest color term** as a graceful fallback.
 >
-> 📦 [**Download the plugin zip**](https://github.com/Shepdesign/hooked-on-facets/releases/tag/v0.1.0-alpha) · 📝 [Release notes](https://github.com/Shepdesign/hooked-on-facets/releases/tag/v0.1.0-alpha) · 🐛 [Open an issue](https://github.com/Shepdesign/hooked-on-facets/issues/new/choose)
+> 📦 [**Download v0.2.0-alpha**](https://github.com/Shepdesign/hooked-on-facets/releases/tag/v0.2.0-alpha) · 📝 [Release notes](https://github.com/Shepdesign/hooked-on-facets/releases/tag/v0.2.0-alpha) · 🎨 [Wiki: Visual DNA](Facet-Type-Visual-DNA) · 🐛 [Open an issue](https://github.com/Shepdesign/hooked-on-facets/issues/new/choose)
 >
-> Pre-alpha means *installable but rough* — the indexer is demo-grade and WooCommerce integration isn't bulletproofed. Kick the tires, file bugs, don't ship it to a production storefront yet.
+> Still pre-alpha — installable but the indexer is demo-grade and WooCommerce integration isn't bulletproofed. Kick the tires, file bugs, don't ship it to a production storefront yet.
 
 ---
 
@@ -50,7 +50,7 @@ hooked on facets (HOF) is a faceted-search plugin built for the WordPress of tod
 ## current status
 
 > [!WARNING]
-> **Pre-alpha — v0.1.0-alpha.** Installable, but the indexer is demo-grade and WooCommerce integration isn't yet a first-class layer. See the [Roadmap](Roadmap) for what's shipped and what's coming in v0.2.
+> **Pre-alpha — v0.2.0-alpha.** Installable, but the indexer is demo-grade and WooCommerce integration isn't yet a first-class layer. See the [Roadmap](Roadmap) for what's shipped and what's coming in v0.3.
 
 ---
 
