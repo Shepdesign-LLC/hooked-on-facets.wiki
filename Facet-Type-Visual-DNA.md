@@ -90,27 +90,38 @@ Visual DNA writes through to the underlying color facet — it has no URL key of
 
 Identical wire format to a normal checkbox/radio/dropdown selection. Deep links survive a display swap; the chip in the active-filters bar reads the same.
 
-## v2 — indexed ΔE ranking
+## v3 — palette matching
 
-When the indexer has run since plugin v0.1.x landed, every product with a featured image carries a stored dominant-color LAB triplet. Visual DNA upgrades automatically:
+Each product indexes a **top-N color palette** (default N=5) at extraction time, not just one dominant color. Queries are matched against the whole palette, so a product with a tiny pop of cyan ranks as a cyan match — even if its dominant color is something else.
 
 | Step | What happens |
 |---|---|
-| **1. Schema** | `wp_hof_index` gains `lab_l`, `lab_a`, `lab_b` columns (DB version 1.2.0, dbDelta auto-migration). |
-| **2. Extract** | At index time, `VisualDna\ColorExtractor` loads the product's featured image via `WP_Image_Editor`, downsamples to 96 px on the long side, runs the same quantize → dominant-bucket → average algorithm as the storefront JS, and writes one `_visual_dna_lab` row per product. |
-| **3. Query** | The storefront posts to `/wp-json/hof/v1/visual-dna {hex, limit}`. The endpoint converts the hex to LAB and returns the top-K products ranked by ΔE76, computed in SQL. |
-| **4. Apply** | The frontend pushes the ranked ID list through the store as `_visual_ids`. The resolver intersects with whatever other facet filters are active, preserving ΔE order so subsequent facet narrowing doesn't break the ranking. |
-| **5. Fallback** | If no LAB rows are indexed yet (no featured images, indexer hasn't run since the migration), the endpoint reports `indexed_count: 0` and the frontend gracefully falls back to v1 (snap to nearest term). |
+| **1. Schema** | `wp_hof_index` carries `lab_l`/`lab_a`/`lab_b` (LAB triplet) and reuses `facet_numeric` to store the bucket weight (fraction of opaque pixels). DB version 1.2.0; no migration since v2 — the columns already exist. |
+| **2. Extract** | At index time, `VisualDna\ColorExtractor::extract_palette_from_post()` runs the same 96 px downsample + 4-bit-per-channel quantize + bucket-rank logic as the storefront JS, then keeps up to N buckets whose weight ≥ 5% of opaque pixels. Near-white/black buckets are dropped unless they're all that's left. One `_visual_dna_lab` row is written per palette entry. |
+| **3. Query** | The storefront posts to `/wp-json/hof/v1/visual-dna {hex?, hexes?, limit}`. The endpoint converts each query color to LAB and returns top-K products ranked by **`MIN(LEAST(ΔE_q1, ΔE_q2, …))` over the product's palette rows** — i.e. for each product, the smallest distance across the cross product (query palette × product palette). |
+| **4. Apply** | The frontend pushes the ranked ID list through the store as `_visual_ids`. The resolver intersects with whatever other facet filters are active, preserving the ΔE order. |
+| **5. Fallback** | If no LAB rows are indexed yet, the endpoint reports `indexed_count: 0` and the frontend falls back to v1 (snap to nearest term). |
 
-Result: a burnt-orange couch ranks higher than a sage-green couch when the input is salmon — even when both share the same "orange" color term — because the per-product LAB lives in the index.
+### Why MIN over the cross product
+
+Two products with the same dominant color but different accents are no longer indistinguishable: when you query "gold," the navy-and-gold product ranks ahead of solid navy. Conversely a shopper who drops a photo with both blue and yellow now matches products containing either color — not just the average of the two.
+
+It's not [Earth Mover's Distance](https://en.wikipedia.org/wiki/Earth_mover%27s_distance), and we're not weighting by palette weight at query time. Both are options if MIN-ΔE turns out to under-rank "the product whose palette mostly matches" against "the product with a single near-match." For an alpha, MIN-ΔE is dead simple and the demo cases rank as expected.
+
+### Verified end-to-end
+
+The `bin/verify-visual-dna.{php,sh}` harness regenerates 20 solid + 5 mixed-color test images, sideloads them, reindexes, and asserts:
+
+- Dominant LAB matches expected (v2 contract preserved): **25/25 ΔE=0.00**
+- Every expected palette color is present within ΔE < 2: **25/25**
+- Single-hex query returns the matching product first
+- **Multi-hex / accent-color query**: a `{gold}` query returns `blue-with-gold-accent` first (ΔE=0.00) ahead of solid yellow (ΔE=17.44) — proving the accent-color path works
 
 ## remaining limitations
 
-Even with v2:
-
-- **Color only.** Pattern, shape, texture still aren't factors. The dominant color is one point in LAB space; a striped red-and-blue shirt and a solid violet shirt may land near each other.
-- **One color per product.** Products with multiple distinct colors collapse to their heaviest non-extreme bucket. Per-product *palette* matching is a future v3.
-- **Index time cost.** Each reindex'd product with an image pays ~30–80 ms for the extraction. On a 100k-product catalog the initial extraction is meaningful — plan for it on import, or batch via cron. Subsequent saves only re-extract the affected product.
+- **Color only.** Pattern, shape, texture still aren't factors. A striped red-and-blue shirt and a solid violet shirt may land near each other in LAB space.
+- **No weighting at query time.** A product with 40% red ranks the same on a red query as a product with 5% red. Weight-aware ranking is a tunable future option.
+- **Index time cost.** Each reindex'd product with an image pays ~30–80 ms for the extraction + (palette-size) inserts. On a 100k-product catalog the initial extraction is meaningful — plan for it on import, or batch via cron. Subsequent saves only re-extract the affected product.
 
 ## browser support
 
