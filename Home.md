@@ -4,7 +4,18 @@
 
 The modern facet-filter plugin for WordPress and WooCommerce.
 
-![Status](https://img.shields.io/badge/status-pre--alpha-orange) ![PHP](https://img.shields.io/badge/PHP-8.2%2B-blue) ![WordPress](https://img.shields.io/badge/WordPress-6.4%2B-21759b)
+![Release](https://img.shields.io/badge/release-v0.1.0--alpha-violet) ![Status](https://img.shields.io/badge/status-pre--alpha-orange) ![PHP](https://img.shields.io/badge/PHP-8.2%2B-blue) ![WordPress](https://img.shields.io/badge/WordPress-6.4%2B-21759b)
+
+---
+
+> [!NOTE]
+> ## 🎉 v0.1.0-alpha is live
+>
+> The first public alpha just shipped. **Twelve facet displays**, a React 18 admin SPA, a vanilla JS public runtime, and a conversational **Ask** facet that turns plain English into editable filter chips.
+>
+> 📦 [**Download the plugin zip**](https://github.com/Shepdesign/hooked-on-facets/releases/tag/v0.1.0-alpha) · 📝 [Release notes](https://github.com/Shepdesign/hooked-on-facets/releases/tag/v0.1.0-alpha) · 🐛 [Open an issue](https://github.com/Shepdesign/hooked-on-facets/issues/new/choose)
+>
+> Pre-alpha means *installable but rough* — the indexer is demo-grade and WooCommerce integration isn't bulletproofed. Kick the tires, file bugs, don't ship it to a production storefront yet.
 
 ---
 
@@ -39,7 +50,7 @@ hooked on facets (HOF) is a faceted-search plugin built for the WordPress of tod
 ## current status
 
 > [!WARNING]
-> **Pre-alpha.** HOF is in active development. The plugin scaffold is being built now. Star the [repo](https://github.com/Shepdesign/hooked-on-facets) to get pinged when the first alpha drops.
+> **Pre-alpha — v0.1.0-alpha.** Installable, but the indexer is demo-grade and WooCommerce integration isn't yet a first-class layer. See the [Roadmap](Roadmap) for what's shipped and what's coming in v0.2.
 
 ---
 
