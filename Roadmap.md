@@ -19,13 +19,17 @@ Where HOF is going. Dates are aspirational, not promises. Status is updated as c
 
 ## next up
 
-Goal: land a public alpha.
+Goal: land a public alpha. ✅ The alpha is live (six tagged releases so far).
 
-- [ ] Indexer foundation: real term / meta indexing, date → epoch conversion for Date Range
-- [ ] First-class WooCommerce integration: categories, attributes, price (currently demo-grade)
-- [ ] Admin UI: full create/edit/delete cycle with reorderable list
+- [x] Indexer foundation: real term / meta indexing
+- [x] Date → epoch conversion for Date Range (v0.6.0-alpha)
+- [x] First-class WooCommerce integration: auto-detect + one-click add (v0.6.0-alpha)
+- [x] Admin UI: full CRUD with drag-reorder + validation (v0.4.0-alpha)
+- [x] WP-CLI: `wp hof reindex`, `wp hof status`, `wp hof facets` (v0.6.0-alpha)
+- [x] Background reindex via wp_cron chunking (v0.6.0-alpha)
+- [x] Licensing scaffold for premium distribution (v0.5.0-alpha)
 - [ ] Documentation pass: install, quick start, first facet
-- [ ] Tag `v0.1.0-alpha` and publish to GitHub Releases
+- [ ] Page-builder verification: smoke-test the shortcode inside Elementor / Bricks / Divi / Breakdance / Oxygen widgets
 
 ## beta · v0.5
 

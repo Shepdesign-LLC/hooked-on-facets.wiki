@@ -4,18 +4,18 @@
 
 The modern facet-filter plugin for WordPress and WooCommerce.
 
-![Release](https://img.shields.io/badge/release-v0.5.0--alpha-violet) ![Status](https://img.shields.io/badge/status-pre--alpha-orange) ![PHP](https://img.shields.io/badge/PHP-8.2%2B-blue) ![WordPress](https://img.shields.io/badge/WordPress-6.4%2B-21759b)
+![Release](https://img.shields.io/badge/release-v0.6.0--alpha-violet) ![Status](https://img.shields.io/badge/status-pre--alpha-orange) ![PHP](https://img.shields.io/badge/PHP-8.2%2B-blue) ![WordPress](https://img.shields.io/badge/WordPress-6.4%2B-21759b)
 
 ---
 
 > [!NOTE]
-> ## 🔑 v0.5.0-alpha — licensing scaffold
+> ## 🛒 v0.6.0-alpha — customer-ready foundation
 >
-> The plumbing for selling this plugin via **Easy Digital Downloads Software Licensing** landed. Nothing changes today — soft enforcement is the default and the plugin still works without a key — but the wiring for "buy a license → auto-updates → seat-counted activation" is in place. New **License** admin panel under System; configurable via `HOF_LICENSE_*` constants in `wp-config.php`.
+> Four pieces of plumbing that close the gap between "cool demo" and "real customer can actually run a store on this": **WP-CLI commands** (`wp hof reindex / status / facets`), **Date Range indexer** (string-dates → Unix epoch via `strtotime` at index time), **WooCommerce first-class integration** (auto-detect + one-click add for product_cat / pa_* / _price / _stock_status), and **background reindex via wp_cron chunking** (100k+ catalogs no longer block PHP-FPM).
 >
-> 📦 [**Download v0.5.0-alpha**](https://github.com/Shepdesign/hooked-on-facets/releases/tag/v0.5.0-alpha) · 📝 [Release notes](https://github.com/Shepdesign/hooked-on-facets/releases/tag/v0.5.0-alpha) · 🐛 [Open an issue](https://github.com/Shepdesign/hooked-on-facets/issues/new/choose)
+> 📦 [**Download v0.6.0-alpha**](https://github.com/Shepdesign/hooked-on-facets/releases/tag/v0.6.0-alpha) · 📝 [Release notes](https://github.com/Shepdesign/hooked-on-facets/releases/tag/v0.6.0-alpha) · 🐛 [Open an issue](https://github.com/Shepdesign/hooked-on-facets/issues/new/choose)
 >
-> Still pre-alpha — installable but the indexer is demo-grade and WooCommerce integration isn't bulletproofed. Kick the tires, file bugs, don't ship it to a production storefront yet.
+> Still pre-alpha — but meaningfully closer to "shippable" with every release. Kick the tires, file bugs.
 
 ---
 
@@ -50,7 +50,7 @@ hooked on facets (HOF) is a faceted-search plugin built for the WordPress of tod
 ## current status
 
 > [!WARNING]
-> **Pre-alpha — v0.5.0-alpha.** Installable, but the indexer is demo-grade and WooCommerce integration isn't yet a first-class layer. See the [Roadmap](Roadmap) for what's shipped and what's coming next.
+> **Pre-alpha — v0.6.0-alpha.** Installable; the indexer + WooCommerce integration just got real. See the [Roadmap](Roadmap) for what's shipped and what's coming next.
 
 ---
 
