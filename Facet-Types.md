@@ -1,88 +1,48 @@
 # Facet Types
 
-The full catalog of facet types HOF will support at 1.0.
+Hooked on Facets ships **16 facet types**, all server-rendered from
+`src/Facets/Renderer.php` with matching runtime in `public/src/`. Each is chosen
+per-facet in the builder. The `active_filters` chip strip rides the same renderer
+as a display helper (not counted among the 16).
 
-> [!NOTE]
-> **Pre-alpha.** Some facet types are shipped (experimental); others are still planned. The [Roadmap](Roadmap) has the live status.
-
-## quick reference
-
-| Type | Best for | Status |
+| Type | Slug | Best for |
 |---|---|---|
-| [Checkbox](Facet-Type-Checkbox) | Multi-select categories, tags, attributes | ✅ Shipped |
-| [Range Slider](Facet-Type-Range-Slider) | Price, weight, numeric meta | ✅ Shipped |
-| [Search](Facet-Type-Search) | Free-text within the result set | ✅ Shipped |
-| [Color Swatch](Facet-Type-Color-Swatch) | Visual attribute selection | ✅ Shipped |
-| [Swipe Deck](Facet-Type-Swipe-Deck) | Touch-first vibe filtering | ✅ Shipped |
-| [2D Slider](Facet-Type-Two-D-Slider) | Two numeric ranges as one gesture | ✅ Shipped |
-| [Ask](Facet-Type-Ask) | Conversational, multi-turn natural-language → editable filter chips (BYOK) | ✅ Shipped |
-| [Visual DNA](Facet-Type-Visual-DNA) | Drop image / paste URL / eyedrop → snap to nearest color term | ✅ Shipped |
-| [Radio](Facet-Type-Radio) | Single-select choice from a fixed list | ✅ Shipped |
-| [Dropdown](Facet-Type-Dropdown) | Long lists, space-constrained UIs | ✅ Shipped |
-| [Toggle](Facet-Type-Toggle) | Boolean filters | ✅ Shipped |
-| [Hierarchy](Facet-Type-Hierarchy) | Nested taxonomies | ✅ Shipped |
-| [Date Range](Facet-Type-Date-Range) | Events, posts by published date | ✅ Shipped (Indexer date support pending) |
+| Checkbox | `checkbox` | Multi-select sets (brands, tags). The default. |
+| Radio | `radio` | Single-select from a small list. |
+| Dropdown | `dropdown` | Single-select where space is tight. |
+| Toggle | `toggle` | A single on/off boolean (e.g. "in stock"). |
+| Hierarchy | `hierarchy` | Nested taxonomies (categories with children). |
+| Range slider | `range` | Numeric ranges served from `facet_numeric`. |
+| Date range | `date_range` | Calendar date ranges. |
+| Search box | `search` | Free-text narrowing within a facet's values. |
+| Fluid swatches | `swatch` | Color/image tiles that morph size by bucket count. |
+| Swipe deck | `swiper` | Touch-first card swiping through values. |
+| Spin the wheel | `spin_the_wheel` | Gamified single-select over an accessible radiogroup. |
+| Intersection matrix | `matrix` | Venn/UpSet-style AND-within-facet intersections. |
+| Saved bin | `saved_bin` | A drag-and-drop comparison bin (filters by saved IDs). |
+| AI ask | `ask` | Natural-language → filter chips (requires an Anthropic API key). |
+| Visual DNA | `visual_dna` | Color-extraction-driven visual filtering. |
+| Pagination | `pagination` | Numbered result pagination. |
 
-## pick the right type
+## Matching semantics
 
-```mermaid
-flowchart TD
-    Start([Need to filter on...]) --> KindQ{What kind of data?}
-    KindQ -->|Free text| Search[Search]
-    KindQ -->|Numeric range| Slider[Range Slider]
-    KindQ -->|Dates| DateRange[Date Range]
-    KindQ -->|Discrete values| MultiQ{Multi or single select?}
-    MultiQ -->|Single, boolean| Toggle[Toggle]
-    MultiQ -->|Single, from list| ListSize{How many options?}
-    ListSize -->|Few, 2-6| Radio[Radio]
-    ListSize -->|Many| Dropdown[Dropdown]
-    MultiQ -->|Multiple| VisualQ{Visual choices?}
-    VisualQ -->|Yes, colors/swatches| Swatch[Color Swatch]
-    VisualQ -->|No| HierQ{Nested structure?}
-    HierQ -->|Yes| Hierarchy[Hierarchy]
-    HierQ -->|No| ChkOrDrop{Short list?}
-    ChkOrDrop -->|Yes, under ~20| Checkbox[Checkbox]
-    ChkOrDrop -->|No, long list| Dropdown
-```
+Most multi-value facets default to **OR within the facet** (any selected value
+matches) and **AND across facets** (every facet must match). Multi-value facets
+expose an **any / all** control; `all` switches to **AND within the facet**
+(`settings.match = 'all'`), which the `matrix` type uses by default.
 
-## common config shape
+## Notes on specific types
 
-Every facet type shares a base schema. Type-specific options go under `behavior` and `ui`:
+- **AI ask** calls the Anthropic API with your own key — see
+  [Getting Started](getting-started.md) and the AI Settings screen. Every other
+  type works with no external service.
+- **Saved bin** and **Visual DNA** filter by object ID (the reserved `_bin_ids`
+  and `_visual_ids` resolver keys) rather than an index value.
+- **Range** and **date_range** read the pre-cast `facet_numeric` column, so no
+  string-to-number casting happens at query time.
 
-```json
-{
-  "name": "product_category",
-  "type": "checkbox",
-  "label": "Category",
-  "source": "taxonomy:product_cat",
-  "behavior": { /* type-specific logic */ },
-  "ui": { /* type-specific UI options */ }
-}
-```
+## Theming
 
-### shared fields
-
-| Field | Type | What |
-|---|---|---|
-| `name` | string | Unique slug. Becomes the URL param: `?_hof_<name>=...` |
-| `type` | string | One of: `checkbox`, `radio`, `dropdown`, `range_slider`, `date_range`, `search`, `hierarchy`, `color_swatch`, `toggle` |
-| `label` | string | Display label in the frontend UI |
-| `source` | string | Data source. Format: `taxonomy:<slug>` \| `meta:<key>` \| `post:<field>` |
-| `behavior` | object | Type-specific query and matching logic |
-| `ui` | object | Type-specific rendering options |
-
-## shared behavior
-
-All facets share:
-
-- **URL state.** Every change updates the URL. Shareable, back/forward works.
-- **AJAX-first, no-JS fallback.** Forms still submit if JavaScript fails.
-- **A11y baseline.** Keyboard navigable, ARIA-labeled, screen-reader friendly.
-- **Translations.** Labels run through `__()` and are translatable.
-- **Hooks.** Every facet type fires `hof_facet_<type>_*` filters for customization.
-
-## see also
-
-- [[Core Concepts|Core-Concepts]] — what's a facet, indexing, URL state
-- [[Architecture]] — how facets are registered and rendered
-- [[Developer Guide|Developer-Guide]] — extending HOF with custom facet types
+Every visible value on every facet is driven by a `--hof-*` CSS custom property.
+Override via raw CSS scoped to `.hof-facet`, or via the `hof_public_css_tokens`
+PHP filter. The **Tokens** admin screen provides a full visual editor.

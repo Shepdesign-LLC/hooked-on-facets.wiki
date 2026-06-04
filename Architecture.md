@@ -1,112 +1,56 @@
 # Architecture
 
-How HOF is built. Read this if you're contributing, extending, or just nosy.
+How Hooked on Facets delivers sub-50ms filters on 100k+ products. This is a public
+overview; the authoritative engineering decisions live in [plan.md](../plan.md).
 
-## the stack
+## The data path
 
-| Layer | Tech | Why |
-|---|---|---|
-| PHP architecture | PSR-4 + Composer, PHP 8.2+ | Real namespaces. Autoloading. IDE autocomplete that works. |
-| Build tooling | Vite 8 + Node 22+ | Fast HMR, native ESM, no webpack pain |
-| Public runtime | Vanilla JS (no framework) | Lean payload. Filters touch a small DOM subtree; we don't need a framework. |
-| Admin UI | React 18 + `@wordpress/components` | Native WP feel, zero design debt |
-| Ask facet | Anthropic Claude Haiku 4.5 via tool use | Conversational multi-turn intent → editable filter chips; BYOK so cost is owner-borne |
-| Dev env | docker compose via OrbStack | One command to a working WP + Woo |
-| Database | Custom indexed tables | Optimized for facet lookups |
-| Tests | PHPUnit, Vitest, Playwright | Unit, integration, end-to-end |
+1. **Activator** installs `wp_hof_index` — a narrow EAV table (one row per
+   object × facet × value). Two hot-path indexes back it: `facet_lookup`
+   `(facet_name, facet_value, object_id)` for set-intersect filters and
+   `facet_numeric_range` `(facet_name, facet_numeric, object_id)` for range filters.
+2. **Indexer** populates rows on `save_post` / `set_object_terms` and on full
+   rebuilds. Numeric values are pre-cast into `facet_numeric DECIMAL(20,6)` so the
+   query path never parses strings. Full rebuilds run as a chunked, self-chaining
+   background job (Action Scheduler preferred, `wp_cron` fallback).
+3. **QueryHook** (the Auto-Hook Engine) intercepts the WP_Query loops it detects,
+   joins through `wp_hof_index`, and substitutes the result IDs back via `post__in`.
+   No template surgery.
+4. **Frontend** POSTs filter state to `/wp-json/hof/v1/filter` and re-renders the
+   results region in place.
 
-## why these choices
+## The resolver SQL is load-bearing
 
-### Vanilla JS on the public runtime
+The resolver builds an **`INTERSECT` chain** of per-facet `SELECT`s
+(MySQL 8.0.31+). Three things make the 7× speedup work:
 
-The public-facing facet bar is a small, self-contained UI sitting on top of a product listing page that already has its own framework (WooCommerce, the theme, jQuery, whatever). Adding React or Preact just to manage a few hundred lines of DOM is the wrong trade. The HOF public runtime is plain ES modules, ~16 kB gzipped, no virtual DOM. Filters update via direct DOM manipulation in a tight refresh loop, and a small pub/sub store keeps facets synchronized with the URL.
+1. **A trailing `object_id` column** on both indexes, so each leg scan is covering
+   (index-only, no heap fetch).
+2. **A `USE INDEX (facet_numeric_range)` hint** on range legs, so `BETWEEN`
+   predicates don't fall back to a post-filtered heap fetch.
+3. **`INTERSECT`** instead of `UNION ALL` + `GROUP BY HAVING COUNT(DISTINCT)` —
+   native set semantics instead of materialize-then-aggregate.
 
-This is the *opposite* of what the original planning spec said (Preact + Signals). Shipping changed our minds — for what HOF actually does on the storefront, a framework is dead weight.
+A version-invalidated result-set cache (keyed by index version + filter state)
+collapses repeat hits to sub-millisecond; the Indexer bumps the version on every
+write for O(1) invalidation.
 
-### React 18 + `@wordpress/components` in the admin
+## Measured baseline
 
-The admin is different. We need date pickers, modals, `SlotFill`, all the WordPress-native primitives. `@wordpress/components` ships them, auto-themes to WP version, and means the HOF admin feels like part of WordPress, not a wrapper grafted on. The admin SPA itself is React 18 — sticking with WP core's React version avoids two parallel React copies on the page.
+100k products, 500k index rows, 5-facet intersect (Docker MySQL 8):
 
-### PSR-4 over the procedural plugin pattern
+- `resolve_ids()` p95: **~54.5 ms**
+- `resolve()` full (IDs + counts) p95: **~63 ms** uncached
+- Full reindex of 100k: **~19.4 s**
 
-Because it's 2026. Because contributors deserve to find things. Because `class Hooked_On_Facets_Public_Frontend_Helper_Functions_etc` is a war crime.
+## Code layout
 
-### Vite over webpack
+- `includes/class-hof-*.php` — core engine classes (`Activator`, `Indexer`,
+  `QueryHook`, `Deactivator`), classmap-loaded, WordPress filename convention.
+- `src/**` — everything else under PSR-4 `HookedOnFacets\`: the service container,
+  facet types, REST controllers, admin services, integrations, licensing, CLI.
 
-Native ESM in dev. Build time you can ignore. HMR that actually works for plugin development. Webpack served us well; it's time to let it rest.
-
-### BYOK for the Ask facet
-
-The Ask facet calls Anthropic's API on every turn. We refuse to be the credit-card-in-the-middle for that traffic. Each site owner enters their own API key in the WP admin; it lives in `wp_options` and never reaches the browser. Cost stays small (~$0.0001–$0.0005 per turn) and stays on the owner.
-
-## directory layout
-
-```
-hooked-on-facets/
-├── composer.json
-├── package.json
-├── vite.config.js
-├── hooked-on-facets.php          # Plugin bootstrap
-├── readme.txt                    # WP.org-style readme
-├── docker-compose.yml            # Local WP + Woo + MySQL dev env
-├── src/                          # PSR-4 → HOF\
-│   ├── Core/                     # Plugin lifecycle, container
-│   ├── Indexer/                  # Index build + maintenance
-│   ├── Query/                    # Facet query engine
-│   ├── Facets/                   # Renderer + registry
-│   ├── Ai/                       # NlFilter + BYOK settings
-│   ├── Admin/                    # Admin screens (PHP side)
-│   ├── Api/                      # REST controllers (HOF prefix)
-│   ├── Frontend/                 # AssetLoader, shortcodes
-│   └── Integrations/             # Woo, ACF, page builders
-├── admin/                        # React 18 admin SPA
-│   └── src/
-│       ├── App.jsx
-│       └── components/
-├── public/                       # Vanilla JS public runtime
-│   └── src/
-│       ├── main.js
-│       ├── two-d-slider.js
-│       ├── ai-search.js
-│       └── swiper.js
-├── assets/
-│   └── dist/                     # Vite build output (gitignored)
-└── tests/
-    ├── unit/                     # PHPUnit + Vitest
-    └── e2e/                      # Playwright
-```
-
-## dev environment
-
-A complete working WordPress + WooCommerce + MySQL 8 environment runs in Docker via OrbStack.
-
-```bash
-git clone https://github.com/Shepdesign/hooked-on-facets.git
-cd hooked-on-facets
-composer install
-npm install
-docker compose up -d
-npm run dev
-```
-
-That gets you:
-
-- WordPress at `http://localhost:8080` (bound to 127.0.0.1)
-- MySQL 8 at `127.0.0.1:3306`
-- Vite dev server at `:5173` with HMR
-- HOF mounted into `wp-content/plugins/hooked-on-facets`
-
-Ports bind to localhost only — the dev stack isn't reachable from your network.
-
-Sample data (a Woo store with ~500 products across various categories) loads on first boot.
-
-## extensibility points
-
-HOF exposes its surface area through:
-
-- **PHP hooks** — `apply_filters`, `do_action` at all the points you'd want
-- **JavaScript events** — emitted on a `window.hofPublic` store
-- **REST endpoints** — fully versioned under `/wp-json/hof/v1/`
-- **Facet kind/display registry** — register your own kinds and displays via PHP
-
-Full reference: [[Developer Guide|Developer-Guide]]
+Performance rules on the filter hot path: no N+1 queries (counts are one grouped
+query per facet), no string→number casts at query time (use `facet_numeric`), and
+nothing bypasses the index table — if a facet can't be served from `wp_hof_index`,
+the fix is in the indexer.
