@@ -1,26 +1,38 @@
-# Contributing
+# Contributing to hooked on facets
 
-HOF is open source. Contributions are welcome. Here's how to be useful.
+> *Filtering, finally fun.*
+
+HOF is open source. Contributions are welcome — from code to docs to ideas.
+
+## the short version
+
+1. **Read the [full Contributing guide](https://github.com/Shepdesign/hooked-on-facets/wiki/Contributing)** in the wiki. It has the detail.
+2. **Check the [Roadmap](https://github.com/Shepdesign/hooked-on-facets/wiki/Roadmap)** before starting anything non-trivial.
+3. **Open an issue first** to align before you spend hours.
+4. **Follow the [Code of Conduct](./CODE_OF_CONDUCT.md).** Don't be a jerk.
 
 ## ways to contribute
 
-| Effort | Impact | What |
-|---|---|---|
-| 5 min | ⭐ | Star the repo. Seriously, it helps. |
-| 10 min | ⭐⭐ | File a thoughtful issue with a repro case |
-| 30 min | ⭐⭐⭐ | Improve docs (this wiki, or `/docs` in the repo) |
-| 1-3 hrs | ⭐⭐⭐⭐ | Fix a `good-first-issue` bug |
-| Days | ⭐⭐⭐⭐⭐ | Build a new facet type, integration, or feature |
+| Effort | Impact |
+|---|---|
+| ⭐ Star the repo | Bigger than you think |
+| 🐛 File an issue with a clean repro | Genuinely helpful |
+| 📝 Improve the wiki | Permanent value |
+| 🛠️ Fix a `good first issue` | You're in |
+| 🚀 Build a facet type or integration | You're a maintainer |
 
-## before you start
+## quick setup
 
-1. **Check the [Roadmap](Roadmap).** Make sure what you want to build aligns with where we're going.
-2. **Open an issue first** for anything non-trivial. We'd rather steer you before you spend the time than reject a 1000-line PR.
-3. **One PR, one concern.** Don't bundle "fix typo" with "rewrite the indexer."
+```bash
+git clone https://github.com/Shepdesign/hooked-on-facets.git
+cd hooked-on-facets
+composer install
+npm install
+docker compose up -d
+npm run dev
+```
 
-## setup
-
-See [Architecture → Dev Environment](Architecture#dev-environment).
+Full dev environment details: [Architecture → Dev Environment](https://github.com/Shepdesign/hooked-on-facets/wiki/Architecture#dev-environment).
 
 ## the PR checklist
 
@@ -30,24 +42,18 @@ Before opening a PR:
 - [ ] `composer test` passes
 - [ ] `npm run test` passes
 - [ ] `npm run lint` clean
-- [ ] Commit messages follow Conventional Commits
+- [ ] Commit messages and PR title follow [Conventional Commits](https://www.conventionalcommits.org/)
 - [ ] Docs updated if behavior changed
 - [ ] PR description explains *why*, not just *what*
 
-## code style
+## reporting security issues
 
-- PHP: WordPress Coding Standards + PSR-12 hybrid (PHPCS config in repo)
-- JS/TS: ESLint + Prettier (configs in repo)
-- Markdown (docs): 100-char soft wrap, sentence-per-line for diffs
-
-## review timeline
-
-We aim to triage PRs within 7 days. Complex PRs may take longer. Friendly nudges welcome after that window.
+**Do not file public issues for security vulnerabilities.** See [SECURITY.md](./SECURITY.md) for the disclosure process.
 
 ## license
 
-By contributing, you agree your contributions are licensed under whatever license HOF ultimately ships under (TBD, leaning open). Until that's locked, contributions are accepted under the understanding that they'll be re-licensed accordingly.
+License **TBD** — leaning open. By contributing, you agree your contributions will be re-licensed under the final license when 1.0 lands.
 
-## code of conduct
+---
 
-We expect everyone — contributors, users, maintainers — to follow the [Code of Conduct](Code-of-Conduct). TL;DR: don't be a jerk.
+📖 **Full contributing guide:** https://github.com/Shepdesign/hooked-on-facets/wiki/Contributing

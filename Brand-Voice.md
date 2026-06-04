@@ -42,9 +42,9 @@ Use it. Use it a lot. It's earned its keep.
 ## what we sound like
 
 > hooked on facets is a filter plugin. It's fast, themable, and doesn't smell like 2017. We built it because the existing options are either pricey-and-old or pretty-and-locked. You should try it.
-
+>
 > Activate it on staging first. (This is true of every plugin.) HOF is designed to be additive — it doesn't replace WP queries until you tell it to.
-
+>
 > Because filters in WordPress are powered by hooks. Because the brand voice is "fun." Because the URL was available. Because *we are not naming our plugin Facetastic*.
 
 ## what we don't sound like

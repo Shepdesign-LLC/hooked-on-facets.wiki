@@ -6,7 +6,7 @@ Be kind. Assume good faith. Disagree with ideas, not people. Don't be a jerk.
 
 ## the longer version
 
-HOF is committed to providing a welcoming and harassment-free experience for everyone, regardless of:
+hooked on facets is committed to providing a welcoming and harassment-free experience for everyone, regardless of:
 
 - Age, body size, disability, ethnicity, gender identity and expression
 - Level of experience, nationality, personal appearance, race, religion
@@ -36,7 +36,9 @@ Maintainers have the right to remove, edit, or reject comments, commits, code, i
 
 ## reporting
 
-Report unacceptable behavior by opening a private issue or contacting the project maintainer directly via the contact info on their GitHub profile. Reports will be reviewed and investigated promptly and fairly.
+Report unacceptable behavior by [opening a private security advisory](https://github.com/Shepdesign/hooked-on-facets/security/advisories/new) (yes, you can use the security channel for conduct issues — it's the most private route we have), or contact the maintainer directly via their GitHub profile.
+
+Reports will be reviewed and investigated promptly and fairly.
 
 ## attribution
 

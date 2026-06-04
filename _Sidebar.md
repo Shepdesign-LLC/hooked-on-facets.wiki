@@ -1,3 +1,4 @@
+<!-- markdownlint-disable MD041 MD036 MD032 -->
 ### **hooked on facets**
 
 *Filtering, finally fun.*
@@ -26,10 +27,13 @@
 - [[Hierarchy|Facet-Type-Hierarchy]]
 - [[Color Swatch|Facet-Type-Color-Swatch]]
 - [[Swipe Deck|Facet-Type-Swipe-Deck]]
-- [[2D Slider|Facet-Type-Two-D-Slider]]
+- [[Spin the Wheel|Facet-Type-Spin-The-Wheel]]
+- [[Intersection Matrix|Facet-Type-Matrix]]
 - [[Ask|Facet-Type-Ask]]
 - [[Visual DNA|Facet-Type-Visual-DNA]]
 - [[Toggle|Facet-Type-Toggle]]
+- [[Saved Bin|Facet-Type-Saved-Bin]]
+- [[Pagination|Facet-Type-Pagination]]
 
 **🔧 develop**
 - [[Developer Guide|Developer-Guide]]

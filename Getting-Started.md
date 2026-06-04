@@ -6,7 +6,7 @@
    ZIP via **Plugins → Add New → Upload Plugin**.
 2. Activate **Hooked on Facets**.
 3. (Premium) Enter your license key on the **License** screen to enable automatic
-   updates — see [[Licensing & Updates|Licensing-And-Updates]].
+   updates — see [Licensing & Updates](licensing-and-updates.md).
 
 ## Build the index
 
@@ -24,7 +24,7 @@ background job (Action Scheduler when available, `wp_cron` otherwise).
 
 Open **Hooked on Facets → Facets** and create a facet in the builder. Each facet
 maps to a source (a taxonomy, a meta key, or a custom field) and a display type
-(see [[Facet Types|Facet-Types]]). The builder shows a live preview.
+(see [Facet Types](facet-types.md)). The builder shows a live preview.
 
 If WooCommerce, ACF, Meta Box, or Pods is active, use the per-source **Suggest**
 buttons to generate ready-to-use facet configs from fields that actually have
@@ -36,7 +36,7 @@ Three ways, all server-rendered for a fast first paint:
 
 - **Shortcode:** `[hof_facet name="brand"]`
 - **Gutenberg block:** the **Hooked on Facets** block (`hof/facet`)
-- **Page builder:** see [[Page Builders|Page-Builders]]
+- **Page builder:** see [Page Builders](page-builders.md)
 
 Helpers: `[hof_active_filters]` renders the active-filters chip strip;
 `[hof_bin_button]` adds an item to the saved comparison bin.
