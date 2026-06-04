@@ -1,7 +1,7 @@
 # Architecture
 
 How Hooked on Facets delivers sub-50ms filters on 100k+ products. This is a public
-overview; the authoritative engineering decisions live in [plan.md](../plan.md).
+overview; the authoritative engineering decisions live in [plan.md](https://github.com/Shepdesign/hooked-on-facets/blob/main/plan.md).
 
 ## The data path
 

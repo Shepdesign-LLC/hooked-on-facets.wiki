@@ -34,7 +34,7 @@ expose an **any / all** control; `all` switches to **AND within the facet**
 ## Notes on specific types
 
 - **AI ask** calls the Anthropic API with your own key — see
-  [Getting Started](getting-started.md) and the AI Settings screen. Every other
+  [[Getting Started]] and the AI Settings screen. Every other
   type works with no external service.
 - **Saved bin** and **Visual DNA** filter by object ID (the reserved `_bin_ids`
   and `_visual_ids` resolver keys) rather than an index value.

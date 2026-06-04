@@ -42,5 +42,3 @@ To make activation and updates work end to end:
 2. Create the **Download** for Hooked on Facets and note its item ID.
 3. Wire that ID into the build as `HOF_LICENSE_ITEM_ID` (or ship it in a config).
 4. Upload each release ZIP to the Download so the updater can serve it.
-
-See the [Launch Checklist](launch-checklist.md) for the full runway.
