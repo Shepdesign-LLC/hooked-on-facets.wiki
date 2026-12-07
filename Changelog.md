@@ -9,6 +9,35 @@ major version. Each version links to its full GitHub release notes.
 
 ## [Unreleased]
 
+### Changed
+
+- **Ready for WordPress.org review.** The plugin passes the WordPress Coding
+  Standards security checks Plugin Check runs, with every remaining exception
+  explained in the code:
+  - Queries that only insert a table name use `prepare()` with the `%i`
+    identifier placeholder. The slug lookup's `LIMIT` is a placeholder too.
+  - Queries built from generated `IN ()` placeholders carry a short note saying
+    why they are safe.
+  - The swatch image picker's script and styles load through
+    `wp_add_inline_script()` / `wp_add_inline_style()` instead of being printed
+    in the footer.
+  - The admin and storefront bundles are marked `type="module"` on the tag
+    WordPress prints, keeping its `id`, instead of a hand-written `<script>`.
+  - The Reset link reads only the names of `?hof*` query args, never their
+    values.
+  - No `load_plugin_textdomain()`: WordPress loads translations itself.
+
+## [2.0.0] - 2026-12-01
+
+A cleaner, more modern look everywhere, and no third-party SDK. Checkboxes and
+radios are drawn by the plugin on the storefront and in the admin, so they look
+the same on every OS, theme and WordPress install, and the bundled Freemius SDK
+is gone.
+
+**Breaking:** `hof_fs()`, the `hof_fs_loaded` action and the
+`HOF_FS_PRODUCT_ID` / `HOF_FS_PUBLIC_KEY` constants are removed. Sites on
+Hooked on Facets Pro need Pro 1.4 or newer.
+
 ### Removed
 
 - **The bundled Freemius SDK** (`freemius/`, `includes/freemius.php`,
@@ -23,6 +52,27 @@ major version. Each version links to its full GitHub release notes.
   activation. What it removes is unchanged.
 - A site still on Pro 1.3 or older sees "Update Hooked on Facets Pro" on the
   License screen instead of the Freemius links.
+- **Storefront checkboxes and radios are drawn by the plugin**, not the browser:
+  a rounded box that fills with the brand color and pops a check in, the same
+  on every OS and theme. They stay real inputs, so keyboard use, forms and
+  screen readers work as before. New tokens: `--hof-control-radius`,
+  `--hof-control-border`, `--hof-control-border-w`, `--hof-control-bg` and
+  `--hof-control-mark`. Checkboxes, radios and name links get the brand focus
+  ring, and motion is off under reduced-motion settings.
+- The category tree's expand arrow is a drawn chevron, and leaf rows line up
+  with their siblings' checkboxes.
+- **Admin checkboxes, radios and links match the app inside WordPress.**
+  wp-admin draws its own grey checkbox with a blue check and colors every link
+  WordPress blue, which the admin's `accent-color` never overrode. The admin
+  now draws the same brand checkbox and radio as the storefront, and plain
+  links in its copy are brand purple.
+
+### Fixed
+
+- Checkbox and radio rows no longer break apart in themes that style sidebar
+  lists (`.widget ul li { display: block }`), which put the checkbox on its
+  own line above its name. The category tree no longer picks up the theme's
+  list indent.
 
 ### Documentation
 
@@ -475,7 +525,8 @@ Custom-field source line — ACF, Meta Box, and Pods.
 
 - First public alpha.
 
-[Unreleased]: https://github.com/Shepdesign/hooked-on-facets/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/Shepdesign/hooked-on-facets/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/Shepdesign/hooked-on-facets/releases/tag/v2.0.0
 [1.5.0]: https://github.com/Shepdesign/hooked-on-facets/releases/tag/v1.5.0
 [1.4.0]: https://github.com/Shepdesign/hooked-on-facets/releases/tag/v1.4.0
 [1.3.0]: https://github.com/Shepdesign/hooked-on-facets/releases/tag/v1.3.0
