@@ -13,7 +13,8 @@ A repair release: filters now follow the store as it is, and the admin only says
 what is true.
 
 **After updating**, press **Reindex now** if the admin asks for it. A category
-tree needs it once, for its new parent counts. Relationship, user and term
+tree needs it once, for its new parent counts, and Visual DNA (Pro) once, for
+the colors that a reindex in 2.0.0 lost. Relationship, user and term
 facets from ACF, Meta Box or Pods need one more step: open the facet, pick
 another source and then its own again, save and reindex. If it used Match: All,
 set that again. Saving used to drop the setting that turns IDs into names, so
@@ -180,13 +181,12 @@ shoppers saw numbers.
 - **Renaming a facet that is on your site keeps its slug**, so pages, blocks and
   links that use it go on working. Changing the slug by hand warns you first.
 - **Styles opens with what you saved last.** Before, the next save could put old
-  colors and custom CSS back on the site.
+  colors back on the site.
 - **Styles takes only real colors and sizes.** It adds a # that got lost, and marks
   what is wrong at its field before anything is saved. A value from an earlier
   version that no browser can read gives way to the default, so buttons and
   selected filters no longer turn invisible.
-- Styles has a field for the large radius, and says that your custom CSS is in one
-  place at a time and moves when you choose another.
+- Styles has a field for the large radius.
 - **Saving in the Playground only saves the deck you tuned**, not every unsaved
   change on the Facets screen.
 - **Links to the documentation open a page again.** All of them led to "page not
@@ -308,6 +308,19 @@ shoppers saw numbers.
   - The Reset link reads only the names of `?hof*` query args, never their
     values.
   - No `load_plugin_textdomain()`: WordPress loads translations itself.
+  - The styles you saved load through `wp_add_inline_style()` instead of a
+    printed `<style>` tag. The tag's id is now `hof-tokens-inline-css`.
+  - The readme gives the filter speeds we measured, and no longer promises less
+    than 50 ms for every filter.
+
+### Removed
+
+- **The custom CSS box on the Styles screen.** WordPress.org doesn't list plugins
+  that store custom CSS, because WordPress has a place for it: Additional CSS.
+  CSS you saved in the box moves there by itself after the update, below what you
+  already have there, and your shop keeps its look. Additional CSS belongs to a
+  theme, so copy it when you switch to another one. `PUT /tokens` takes only
+  `tokens` now.
 
 ## [2.0.0] - 2026-12-01
 
